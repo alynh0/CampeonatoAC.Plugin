@@ -1,0 +1,15 @@
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\bin\Debug\net8.0\CampeonatoAC.Plugin.deps.json
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\bin\Debug\net8.0\CampeonatoAC.Plugin.runtimeconfig.json
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\bin\Debug\net8.0\CampeonatoAC.Plugin.dll
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\bin\Debug\net8.0\CampeonatoAC.Plugin.pdb
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\obj\Debug\net8.0\CampeonatoAC.Plugin.csproj.AssemblyReference.cache
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\obj\Debug\net8.0\CampeonatoAC.Plugin.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\obj\Debug\net8.0\CampeonatoAC.Plugin.AssemblyInfoInputs.cache
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\obj\Debug\net8.0\CampeonatoAC.Plugin.AssemblyInfo.cs
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\obj\Debug\net8.0\CampeonatoAC.Plugin.csproj.CoreCompileInputs.cache
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\obj\Debug\net8.0\CampeonatoAC.Plugin.sourcelink.json
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\obj\Debug\net8.0\CampeonatoAC.Plugin.dll
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\obj\Debug\net8.0\refint\CampeonatoAC.Plugin.dll
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\obj\Debug\net8.0\CampeonatoAC.Plugin.pdb
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\obj\Debug\net8.0\CampeonatoAC.Plugin.genruntimeconfig.cache
+C:\Users\ajsou\OneDrive\Documentos\Programming\CampeonatoAC.Plugin\CampeonatoAC.Plugin\obj\Debug\net8.0\ref\CampeonatoAC.Plugin.dll

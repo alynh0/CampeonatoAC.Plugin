@@ -413,6 +413,10 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
+              "C:\\Users\\ajsou\\OneDrive\\Documentos\\Programming\\AssettoServer\\AssettoServer.Shared\\AssettoServer.Shared.csproj": {
+                "projectPath": "C:\\Users\\ajsou\\OneDrive\\Documentos\\Programming\\AssettoServer\\AssettoServer.Shared\\AssettoServer.Shared.csproj",
+                "excludeAssets": "runtime"
+              },
               "C:\\Users\\ajsou\\OneDrive\\Documentos\\Programming\\AssettoServer\\AssettoServer\\AssettoServer.csproj": {
                 "projectPath": "C:\\Users\\ajsou\\OneDrive\\Documentos\\Programming\\AssettoServer\\AssettoServer\\AssettoServer.csproj",
                 "excludeAssets": "runtime"

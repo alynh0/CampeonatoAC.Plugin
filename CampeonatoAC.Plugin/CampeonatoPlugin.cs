@@ -2,32 +2,55 @@ using System.Net.Http.Json;
 using AssettoServer.Network.Tcp;
 using AssettoServer.Server;
 using CampeonatoAC.Plugin.DTOs;
+using Microsoft.Extensions.Hosting;
 using Serilog;
 
 namespace CampeonatoAC.Plugin;
 
-public class CampeonatoPlugin
+public class CampeonatoPlugin : IHostedService
 {
     private readonly EntryCarManager _gerenciadorDeEntradas;
-    private readonly CampeonatoConfiguracao _configuracao;
+    private readonly PluginConfig _configuracao;
     private readonly HttpClient _http;
     private Guid? _sessaoAtiva;
 
     public CampeonatoPlugin(
         EntryCarManager gerenciadorDeEntradas,
-        CampeonatoConfiguracao configuracao)
+        PluginConfig configuracao)
     {
         _gerenciadorDeEntradas = gerenciadorDeEntradas;
         _configuracao = configuracao;
         _http = new HttpClient();
-        _http.BaseAddress = new Uri(_configuracao.ApiUrl);
+        _http.BaseAddress = new Uri(_configuracao.UrlApi + "/");
 
         _gerenciadorDeEntradas.ClientConnected += AoPilotoConectar;
         _gerenciadorDeEntradas.ClientDisconnected += AoPilotoDesconectar;
 
-        _ = IniciarSessaoAsync();
-
         Log.Information("[CampeonatoAC] Plugin carregado. Rodada: {Id}", _configuracao.RodadaId);
+    }
+
+    public async Task StartAsync(CancellationToken cancellationToken)
+    {
+        await IniciarSessaoAsync();
+    }
+
+    public async Task StopAsync(CancellationToken cancellationToken)
+    {
+        if (_sessaoAtiva is null) return;
+
+        try
+        {
+            var resposta = await _http.PostAsync(
+                $"api/sessoes/{_sessaoAtiva}/encerrar",
+                new StringContent("{}", System.Text.Encoding.UTF8, "application/json"));
+
+            resposta.EnsureSuccessStatusCode();
+            Log.Information("[CampeonatoAC] Sessão encerrada: {Id}", _sessaoAtiva);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "[CampeonatoAC] Erro ao encerrar sessão.");
+        }
     }
 
     private void AoPilotoConectar(ACTcpClient cliente, EventArgs args)
@@ -47,13 +70,13 @@ public class CampeonatoPlugin
         {
             var payload = new
             {
-                rodadaId = _configuracao.RodadaId,
-                tipo = _configuracao.TipoSessao,
+                rodadaId       = _configuracao.RodadaId,
+                tipo           = _configuracao.TipoSessao,
                 duracaoMinutos = _configuracao.DuracaoMinutos,
-                comecouEm = DateTime.UtcNow
+                comecouEm      = DateTime.UtcNow
             };
 
-            var resposta = await _http.PostAsJsonAsync("/sessoes/iniciar", payload);
+            var resposta = await _http.PostAsJsonAsync("api/sessoes/iniciar", payload);
             resposta.EnsureSuccessStatusCode();
 
             var sessao = await resposta.Content.ReadFromJsonAsync<SessaoDto>();
@@ -80,14 +103,14 @@ public class CampeonatoPlugin
 
             var payload = new
             {
-                sessaoId = _sessaoAtiva,
-                steamGuid = cliente.Guid.ToString(),
-                numeroDaVolta = (int)numeroDaVolta,
+                sessaoId       = _sessaoAtiva,
+                steamGuid      = cliente.Guid.ToString(),
+                numeroDaVolta  = (int)numeroDaVolta,
                 tempoDaVoltaMs = (int)e.Packet.LapTime,
-                voltaValida = e.Packet.Cuts == 0
+                voltaValida    = e.Packet.Cuts == 0
             };
 
-            await _http.PostAsJsonAsync("/voltas", payload);
+            await _http.PostAsJsonAsync("api/voltas", payload);
 
             Log.Debug("[CampeonatoAC] Volta registrada: {Nome} {Tempo}ms",
                 cliente.Name, e.Packet.LapTime);

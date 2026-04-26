@@ -1,0 +1,42 @@
+# Build
+bin/
+obj/
+out/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docview
+
+# Rider
+.idea/
+
+# dotnet
+*.dll
+*.exe
+*.pdb
+*.nupkg
+project.lock.json
+
+# Logs
+*.log
+logs/
+
+# Ambiente
+appsettings.Development.json
+appsettings.Production.json
+
+# Migrations geradas automaticamente (opcional — remova se quiser versionar)
+# **/Migrations/
+
+# Node (para quando chegar no Vue)
+node_modules/
+dist/
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
